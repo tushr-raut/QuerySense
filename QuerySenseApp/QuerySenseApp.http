@@ -1,0 +1,71 @@
+@QuerySenseApp_HostAddress = http://localhost:5198
+
+### Check AI Agent Status & Discoverable Kernel Functions
+GET {{QuerySenseApp_HostAddress}}/api/aiagent/status
+Accept: application/json
+
+###
+
+### Ask Natural Language Question (Cases AI Route)
+POST {{QuerySenseApp_HostAddress}}/api/cases/ask
+Content-Type: application/json
+
+{
+  "question": "Show me all overdue cases and tell me which one is the most urgent."
+}
+
+###
+
+### Ask Natural Language Question (AI Agent Route)
+POST {{QuerySenseApp_HostAddress}}/api/aiagent/ask
+Content-Type: application/json
+
+{
+  "question": "How many cases have deadlines coming up in the next 14 days?"
+}
+
+###
+
+### Executive Summary Report (AI-Analyzed)
+GET {{QuerySenseApp_HostAddress}}/api/aiagent/summary
+Accept: application/json
+
+###
+
+### Multi-turn Chat (Server-Managed Conversation Memory)
+POST {{QuerySenseApp_HostAddress}}/api/aiagent/chat
+Content-Type: application/json
+
+{
+  "conversationId": "demo-session-1",
+  "message": "What cases are currently overdue?"
+}
+
+###
+
+### Multi-turn Chat Follow-up (Reuses Conversation Context)
+POST {{QuerySenseApp_HostAddress}}/api/aiagent/chat
+Content-Type: application/json
+
+{
+  "conversationId": "demo-session-1",
+  "message": "Which one should I prioritize first and why?"
+}
+
+###
+
+### Clear Conversation Memory
+DELETE {{QuerySenseApp_HostAddress}}/api/aiagent/conversations/demo-session-1
+
+###
+
+### Direct Structured Endpoints (Still Supported)
+GET {{QuerySenseApp_HostAddress}}/api/cases/overdue
+Accept: application/json
+
+###
+
+GET {{QuerySenseApp_HostAddress}}/api/cases/overdue/count
+Accept: application/json
+
+###
