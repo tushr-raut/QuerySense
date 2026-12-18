@@ -173,37 +173,3 @@ QuerySenseApp.Tests/ Unit tests and architecture tests
 | Application | Domain | Infrastructure, Api, EF Core, Semantic Kernel, ASP.NET |
 | Infrastructure | Application, Domain | Api |
 | Api | Application | |
-
-The architecture tests fail if a layer imports something it should not.
-
-**How a request flows:** the UI calls a controller. The controller calls `IStageAgentService`. In Infrastructure, `StageAgentService` runs Semantic Kernel, and the LLM chooses which `StagePlugin` function to call. The plugin calls `IStageRepository`, which queries SQL Server using the rules in `StageRules`. In agent mode the LLM can repeat this several times. `AgentLoopGuard` caps the calls at `Agent:MaxSteps` and records each step.
-
-**Business rules** (overdue, closed, due soon, keyword match, page-size cap) are defined once in `Domain/StageRules.cs`. To change what "overdue" means, change it there and nowhere else.
-
-## Troubleshooting
-
-**The UI shows an old version after `npm run build`**
-Stop the app completely, run `dotnet clean` and `dotnet build`, restart, and hard refresh (Ctrl+F5). Check the address bar: port 5173 is the Vite dev server, and 44376 or 5198 is the .NET app serving `wwwroot`. To check what the server returns: `curl.exe -sk https://localhost:44376/ | Select-String "assets/index"` should show the same file name as `QuerySenseApp/wwwroot/assets`.
-
-**`npm run dev` shows HTTP 502 for API calls**
-The proxy cannot reach the .NET app. Make sure it is running, and that `vite.config.js` uses the right port with `secure: false` (the dev certificate is self-signed). Restart `npm run dev` after editing the config.
-
-**A MUI icon import cannot be resolved**
-MUI 9 renamed some icons, for example `ChatBubbleOutline` is now `ChatBubbleOutlineOutlined`. Check the file name under `node_modules/@mui/icons-material`.
-
-**The agent returns an error or an empty answer**
-Open the **Status** tab. Then check that Ollama is running (`ollama list`) and that the model name matches `Llm:Ollama:ModelId`.
-
-**Answers are very short**
-`Llm:MaxTokens` is 220 by default. Raise it for Ask, Chat and Summary.
-
-**`dotnet build` fails on the npm step**
-Install Node.js, or build with `-p:SkipClientBuild=true` and refresh `wwwroot` yourself.
-
-## Known limits
-
-- Conversations and briefings are stored in memory. They are lost on restart and not shared between instances.
-- With several instances running, each one runs its own daily briefing.
-- Briefings are only written to the log. Implement `IBriefingNotifier` to send email or Teams messages.
-- There is no authentication. Add sign-in before exposing the app beyond a trusted network.
-- The agent is read-only. It cannot change any case data.
