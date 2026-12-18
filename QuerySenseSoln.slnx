@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="QuerySenseApp.Tests/QuerySenseApp.Tests.csproj" />
   <Project Path="QuerySenseApp/QuerySenseApp.csproj" />
 </Solution>

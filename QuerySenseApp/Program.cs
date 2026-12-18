@@ -1,24 +1,17 @@
-using QuerySenseApp.Middleware;
-using Microsoft.EntityFrameworkCore;
+using QuerySenseApp.Api.Middleware;
+using QuerySenseApp.Application;
+using QuerySenseApp.Infrastructure;
 using Scalar.AspNetCore;
-using QuerySenseApp.Data;
-using QuerySenseApp.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-// Add Entity Framework Core
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-builder.Services.AddDbContext<StageDbContext>(options =>
-    options.UseSqlServer(connectionString));
-
-// Add Semantic Kernel LLM-Powered Agent Architecture
-builder.Services.AddSemanticKernelAgent(builder.Configuration);
+// Clean Architecture: each layer registers its own services.
+// Dependencies point inward: Api -> Infrastructure -> Application -> Domain.
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 // One place that turns unhandled exceptions into JSON error responses
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -28,7 +21,6 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

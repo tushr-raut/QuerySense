@@ -1,0 +1,14 @@
+[
+  { "id": "overdue-list", "prompt": "Which stages are overdue?", "mode": "ask", "expectedFunctions": ["GetOverdueStages"] },
+  { "id": "overdue-count", "prompt": "How many stages are overdue?", "mode": "ask", "expectedFunctions": ["GetOverdueStagesCount"] },
+  { "id": "upcoming-14", "prompt": "Which open stages have deadlines in the next 14 days?", "mode": "ask", "expectedFunctions": ["GetUpcomingDeadlines"] },
+  { "id": "closed", "prompt": "Show the most recently closed stages.", "mode": "ask", "expectedFunctions": ["GetClosedStages"] },
+  { "id": "statistics", "prompt": "Give me the overall stage statistics.", "mode": "ask", "expectedFunctions": ["GetStageStatistics"] },
+  { "id": "search-keyword", "prompt": "Find stages that mention Ferdigattest.", "mode": "ask", "expectedFunctions": ["SearchStagesByKeyword"] },
+  { "id": "search-no-match", "prompt": "Find stages that mention zzqqxx.", "mode": "ask", "expectedFunctions": ["SearchStagesByKeyword"] },
+  { "id": "by-id", "prompt": "Show the details of stage 200019.", "mode": "ask", "expectedFunctions": ["GetStageById"] },
+  { "id": "not-initialized", "prompt": "List the stages that are not initialized.", "mode": "ask", "expectedFunctions": ["GetStagesByStatus"] },
+  { "id": "all-by-deadline", "prompt": "List the stages ordered by deadline.", "mode": "ask", "expectedFunctions": ["GetAllStages"] },
+  { "id": "agent-top-overdue", "prompt": "Find the most overdue stage, get its details, and tell me what to do first.", "mode": "agent", "expectedFunctions": ["GetOverdueStages", "GetStageById"], "maxSteps": 4 },
+  { "id": "agent-stats-then-overdue", "prompt": "Check the stage statistics, then list the three oldest overdue stages.", "mode": "agent", "expectedFunctions": ["GetStageStatistics", "GetOverdueStages"], "maxSteps": 5 }
+]

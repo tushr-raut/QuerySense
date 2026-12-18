@@ -41,4 +41,9 @@
     <PackageReference Include="Scalar.AspNetCore" Version="1.2.37" />
   </ItemGroup>
 
+  <!-- Eval cases are read at run time from the output folder -->
+  <ItemGroup>
+    <Content Update="Evals\eval-cases.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

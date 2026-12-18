@@ -7,7 +7,7 @@ Accept: application/json
 ###
 
 ### Ask Natural Language Question (Cases AI Route)
-POST {{QuerySenseApp_HostAddress}}/api/cases/ask
+POST {{QuerySenseApp_HostAddress}}/api/stages/ask
 Content-Type: application/json
 
 {
@@ -69,3 +69,21 @@ GET {{QuerySenseApp_HostAddress}}/api/cases/overdue/count
 Accept: application/json
 
 ###
+
+###
+
+### List the eval cases
+GET {{QuerySenseApp_HostAddress}}/api/evals/cases
+
+###
+
+### Run all evals (calls the real LLM, can take minutes). failOnError=true returns 422 if any case fails.
+POST {{QuerySenseApp_HostAddress}}/api/evals/run?failOnError=true
+
+###
+
+### Run only some evals
+POST {{QuerySenseApp_HostAddress}}/api/evals/run
+Content-Type: application/json
+
+{ "ids": ["overdue-list", "agent-top-overdue"] }

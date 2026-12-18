@@ -3,6 +3,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlineOutlined";
 import AssessmentOutlinedIcon from "@mui/icons-material/AssessmentOutlined";
 import DnsOutlinedIcon from "@mui/icons-material/DnsOutlined";
+import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
 import WbSunnyOutlinedIcon from "@mui/icons-material/WbSunnyOutlined";
 import AppShell from "./layout/AppShell";
@@ -11,6 +12,7 @@ import ChatPage from "./pages/ChatPage";
 import ActionPage from "./pages/ActionPage";
 import AgentPage from "./pages/AgentPage";
 import BriefingPage from "./pages/BriefingPage";
+import EvalsPage from "./pages/EvalsPage";
 import { getStatus, getSummary } from "./api/agentApi";
 
 const PAGES = [
@@ -22,6 +24,7 @@ const PAGES = [
     key: "summary", label: "Summary", icon: <AssessmentOutlinedIcon />, title: "Executive summary", subtitle: "Overdue items, upcoming deadlines and recommendations",
     element: <ActionPage description="Generate an AI-written overview of the current case load." buttonLabel="Generate summary" action={getSummary} />,
   },
+  { key: "evals", label: "Evals", icon: <FactCheckOutlinedIcon />, title: "Agent evals", subtitle: "Quality checks that run real questions against the agent", element: <EvalsPage /> },
   {
     key: "status", label: "Status", icon: <DnsOutlinedIcon />, title: "Agent status", subtitle: "LLM provider configuration and available plugin functions",
     element: <ActionPage description="Check the model provider and the functions the agent can call." buttonLabel="Refresh" action={getStatus} autoRun />,
